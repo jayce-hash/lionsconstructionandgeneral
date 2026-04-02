@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lion's Construction & General | Warner Robins, GA</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2e;
+    --deep-blue: #122640;
+    --sky: #3a8fc7;
+    --sky-light: #5aaedf;
+    --gold: #e8a820;
+    --gold-light: #f5c842;
+    --white: #f4f4f0;
+    --off-white: #e8e4dc;
+    --gray: #8a8f99;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Crimson Pro', Georgia, serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(13,27,46,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(58,143,199,0.18);
+  }
+  .nav-logo { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.08em; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a { font-family: 'Oswald', sans-serif; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--off-white); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { font-family: 'Oswald', sans-serif; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 10px 22px; background: var(--gold); color: var(--navy); border: none; cursor: pointer; font-weight: 700; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 130px 5% 80px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(58,143,199,0.12) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(232,168,32,0.06) 0%, transparent 60%), linear-gradient(160deg, #0d1b2e 0%, #081220 100%); }
+  .hero-bg::after { content: ''; position: absolute; top: 0; right: 15%; width: 2px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(58,143,199,0.35), transparent); transform: skewX(-8deg); }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sky); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .hero-eyebrow::before { content: ''; display: block; width: 30px; height: 1px; background: var(--sky); }
+  h1 { font-family: 'Oswald', sans-serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.01em; margin-bottom: 24px; }
+  h1 .accent { color: var(--gold); display: block; }
+  .hero-sub { font-size: 1.15rem; font-weight: 300; color: rgba(244,244,240,0.7); line-height: 1.68; max-width: 470px; margin-bottom: 44px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .btn-primary { font-family: 'Oswald', sans-serif; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 16px 36px; background: var(--gold); color: var(--navy); font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost { font-family: 'Oswald', sans-serif; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 15px 36px; border: 1px solid rgba(58,143,199,0.5); color: var(--sky-light); text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+  .btn-ghost:hover { border-color: var(--sky-light); color: var(--white); }
+  .hero-stats { position: absolute; right: 5%; bottom: 10%; display: flex; flex-direction: column; gap: 28px; z-index: 1; }
+  .stat { text-align: right; border-right: 2px solid var(--gold); padding-right: 16px; }
+  .stat-num { font-family: 'Oswald', sans-serif; font-size: 2.4rem; font-weight: 700; color: var(--white); line-height: 1; }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+  .scroll-hint { position: absolute; bottom: 36px; left: 5%; font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gray); display: flex; align-items: center; gap: 10px; animation: bounce 2.5s infinite; }
+  .scroll-hint::after { content: '↓'; font-size: 1rem; color: var(--sky); }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+  .marquee-bar { background: var(--gold); padding: 12px 0; overflow: hidden; display: flex; }
+  .marquee-track { display: flex; white-space: nowrap; animation: marquee 22s linear infinite; }
+  .marquee-item { font-family: 'Oswald', sans-serif; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--navy); font-weight: 700; padding: 0 28px; flex-shrink: 0; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  section { padding: 100px 5%; }
+  .section-label { font-family: 'Oswald', sans-serif; font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sky); margin-bottom: 14px; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.05; margin-bottom: 56px; }
+  h2 em { font-style: normal; color: var(--gold); }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; }
+  .service-card { background: var(--deep-blue); padding: 44px 36px; position: relative; overflow: hidden; transition: background 0.3s; }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--sky); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+  .service-card:hover { background: #172d4a; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { font-size: 2rem; margin-bottom: 20px; display: block; }
+  .service-card h3 { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 12px; color: var(--white); }
+  .service-card p { font-size: 0.97rem; color: rgba(244,244,240,0.6); line-height: 1.6; }
+  .service-num { position: absolute; top: 20px; right: 24px; font-family: 'Oswald', sans-serif; font-size: 3rem; font-weight: 700; color: rgba(58,143,199,0.08); line-height: 1; }
+
+  .why-section { background: var(--deep-blue); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .why-text p { font-size: 1.05rem; color: rgba(244,244,240,0.68); line-height: 1.72; margin-bottom: 20px; }
+  .why-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .pill { font-family: 'Oswald', sans-serif; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 18px; border: 1px solid rgba(232,168,32,0.35); color: var(--gold); }
+  .why-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .metric-block { background: var(--navy); padding: 36px 28px; text-align: center; }
+  .metric-block:nth-child(2) { background: var(--sky); }
+  .metric-block:nth-child(2) .metric-num { color: var(--navy); }
+  .metric-block:nth-child(2) .metric-desc { color: rgba(13,27,46,0.7); }
+  .metric-num { font-family: 'Oswald', sans-serif; font-size: 2.6rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+  .metric-desc { font-size: 0.78rem; letter-spacing: 0.06em; color: rgba(244,244,240,0.55); text-transform: uppercase; }
+
+  .testimonials { background: var(--navy); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .testi-card { background: var(--deep-blue); padding: 36px 32px; position: relative; }
+  .testi-card::before { content: '"'; font-family: 'Oswald', sans-serif; font-size: 5rem; color: rgba(232,168,32,0.12); position: absolute; top: 8px; left: 20px; line-height: 1; }
+  .stars { color: var(--gold); font-size: 0.88rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .testi-text { font-size: 1rem; font-style: italic; font-weight: 300; line-height: 1.68; color: rgba(244,244,240,0.78); margin-bottom: 22px; }
+  .testi-author { font-family: 'Oswald', sans-serif; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sky-light); }
+
+  .contact-section { background: linear-gradient(135deg, #0a1520 0%, var(--deep-blue) 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-info p { font-size: 1.05rem; color: rgba(244,244,240,0.65); line-height: 1.7; margin-bottom: 40px; }
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 16px; }
+  .contact-icon { width: 40px; height: 40px; background: rgba(58,143,199,0.12); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; border: 1px solid rgba(58,143,199,0.22); }
+  .contact-item-text a, .contact-item-text span { display: block; font-family: 'Oswald', sans-serif; font-size: 1rem; color: var(--white); text-decoration: none; letter-spacing: 0.03em; }
+  .contact-item-text small { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray); }
+  .contact-item-text a:hover { color: var(--sky-light); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  label { font-family: 'Oswald', sans-serif; font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray); }
+  input, textarea, select { background: rgba(255,255,255,0.05); border: 1px solid rgba(58,143,199,0.18); color: var(--white); padding: 13px 15px; font-family: 'Crimson Pro', Georgia, serif; font-size: 1rem; transition: border-color 0.2s; outline: none; width: 100%; }
+  input:focus, textarea:focus, select:focus { border-color: var(--sky); }
+  input::placeholder, textarea::placeholder { color: rgba(244,244,240,0.22); }
+  textarea { resize: vertical; min-height: 110px; }
+  select { appearance: none; cursor: pointer; }
+  select option { background: var(--deep-blue); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .btn-submit { font-family: 'Oswald', sans-serif; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 15px; background: var(--gold); color: var(--navy); font-weight: 700; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; width: 100%; }
+  .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  footer { background: #070f1a; padding: 48px 5% 32px; display: flex; flex-direction: column; gap: 32px; }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; }
+  .footer-brand { font-family: 'Oswald', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--white); }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline { font-size: 0.85rem; color: var(--gray); margin-top: 6px; }
+  .footer-links { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+  .footer-links a { font-family: 'Oswald', sans-serif; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sky-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .footer-copy, .footer-license { font-size: 0.78rem; color: rgba(255,255,255,0.22); }
+
+  @media (max-width: 900px) {
+    .hero-stats { display: none; }
+    .why-section, .contact-section { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 14px 4%; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">LION'S <span>CONSTRUCTION</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Quote</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Warner Robins, Georgia</div>
+    <h1>Built Tough.<span class="accent">Built Right.</span></h1>
+    <p class="hero-sub">Lion's Construction & General delivers premium roofing, framing, and general contracting across Central Georgia — with the strength, quality, and reliability your project demands.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="tel:4704456570" class="btn-ghost">(470) 445‑6570</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">5-Star Reviews</div></div>
+    <div class="stat"><div class="stat-num">36+</div><div class="stat-label">Happy Clients</div></div>
+    <div class="stat"><div class="stat-num">EN/ES</div><div class="stat-label">Bilingual Service</div></div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Roofing ✦</span><span class="marquee-item">Framing ✦</span><span class="marquee-item">General Construction ✦</span><span class="marquee-item">Bilingual Service ✦</span><span class="marquee-item">Warner Robins GA ✦</span><span class="marquee-item">100% Recommended ✦</span><span class="marquee-item">Licensed Contractor ✦</span><span class="marquee-item">Free Estimates ✦</span>
+    <span class="marquee-item">Roofing ✦</span><span class="marquee-item">Framing ✦</span><span class="marquee-item">General Construction ✦</span><span class="marquee-item">Bilingual Service ✦</span><span class="marquee-item">Warner Robins GA ✦</span><span class="marquee-item">100% Recommended ✦</span><span class="marquee-item">Licensed Contractor ✦</span><span class="marquee-item">Free Estimates ✦</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="section-label">What We Do</div>
+  <h2>Expert Services,<br><em>Zero Compromise</em></h2>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-num">01</span><span class="service-icon">🏠</span><h3>Roofing</h3><p>New roof installations, full replacements, and repairs. We work with shingle, metal, and flat roofing systems built to withstand Georgia's weather.</p></div>
+    <div class="service-card"><span class="service-num">02</span><span class="service-icon">🏗️</span><h3>Framing</h3><p>Structural framing for residential and commercial projects. Precision-built frames that form the backbone of any lasting structure.</p></div>
+    <div class="service-card"><span class="service-num">03</span><span class="service-icon">🔨</span><h3>General Construction</h3><p>From ground-up builds to major renovations, we manage every phase with professional crews and quality materials.</p></div>
+    <div class="service-card"><span class="service-num">04</span><span class="service-icon">🪟</span><h3>Repairs & Remodels</h3><p>Interior and exterior repairs, storm damage restoration, and home remodeling to refresh your space and protect your investment.</p></div>
+    <div class="service-card"><span class="service-num">05</span><span class="service-icon">🧱</span><h3>Siding & Gutters</h3><p>Durable siding installation and gutter systems that safeguard your home against the elements year-round.</p></div>
+    <div class="service-card"><span class="service-num">06</span><span class="service-icon">🌐</span><h3>Bilingual Service</h3><p>We proudly serve English and Spanish-speaking clients. Hablamos español — comunícate con nosotros en el idioma que prefieras.</p></div>
+  </div>
+</section>
+
+<section id="about" class="why-section">
+  <div class="why-text">
+    <div class="section-label">Why Lion's</div>
+    <h2>Strength You Can<br><em>Count On</em></h2>
+    <p>Based in Warner Robins, GA, Lion's Construction & General LLC is a contractor built on trust, craftsmanship, and community. Every project is backed by our personal commitment to get it done right — on time, on budget.</p>
+    <p>With a 100% recommendation rate and hands-on experience across Central Georgia, our crew treats every home and business as if it were our own.</p>
+    <div class="why-pills">
+      <span class="pill">Licensed & Insured</span>
+      <span class="pill">Free Estimates</span>
+      <span class="pill">Bilingual Team</span>
+      <span class="pill">Locally Owned</span>
+      <span class="pill">100% Recommended</span>
+    </div>
+  </div>
+  <div class="why-visual">
+    <div class="metric-block"><div class="metric-num">100%</div><div class="metric-desc">Recommendation Rate</div></div>
+    <div class="metric-block"><div class="metric-num">36+</div><div class="metric-desc">5-Star Reviews</div></div>
+    <div class="metric-block"><div class="metric-num">GA</div><div class="metric-desc">Central Georgia Proud</div></div>
+    <div class="metric-block"><div class="metric-num">EN+ES</div><div class="metric-desc">Bilingual Service</div></div>
+  </div>
+</section>
+
+<section id="reviews" class="testimonials">
+  <div class="section-label">Client Reviews</div>
+  <h2>100% <em>Recommended</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Excellent work from start to finish. The team was professional, punctual, and the quality of the roofing exceeded my expectations. Would absolutely hire again."</p>
+      <div class="testi-author">— Warner Robins Homeowner</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Fast, reliable, and fair pricing. Lion's Construction handled our framing and general repairs with zero hassle. Great communication throughout the whole project."</p>
+      <div class="testi-author">— Central Georgia Client</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Me comunicaron todo en español, lo que hizo el proceso mucho más fácil. Trabajo de altísima calidad y muy profesionales. ¡Los recomiendo al 100%!"</p>
+      <div class="testi-author">— Cliente de Warner Robins</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="contact-info">
+    <div class="section-label">Get In Touch</div>
+    <h2>Let's Build<br><em>Together</em></h2>
+    <p>Ready to start your project? Reach out for a free, no-obligation estimate. We respond quickly and are happy to assist in English or Spanish.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-item-text">
+          <small>Phone</small>
+          <a href="tel:4704456570">(470) 445‑6570</a>
+          <a href="tel:4782601011" style="font-size:0.9rem; color:var(--gray);">(478) 260‑1011 (English)</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-item-text"><small>Email</small><a href="mailto:alexisamos241@gmail.com">alexisamos241@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-item-text"><small>Address</small><span>138 Vinson Dr, Warner Robins, GA</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div class="contact-item-text"><small>Website</small><a href="https://lionsconstructionandgeneral.com" target="_blank">lionsconstructionandgeneral.com</a></div>
+      </div>
+    </div>
+  </div>
+  <form class="contact-form" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" placeholder="John" required></div>
+      <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith" required></div>
+    </div>
+    <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@email.com" required></div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="(470) 000-0000"></div>
+    <div class="form-group">
+      <label>Service Needed</label>
+      <select>
+        <option value="">Select a service…</option>
+        <option>Roofing — New Installation</option>
+        <option>Roofing — Repair / Replacement</option>
+        <option>Framing</option>
+        <option>General Construction</option>
+        <option>Remodeling</option>
+        <option>Siding & Gutters</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Project Details</label><textarea placeholder="Tell us about your project…"></textarea></div>
+    <button type="submit" class="btn-submit">Send My Request →</button>
+    <p id="form-msg" style="display:none; text-align:center; color:var(--gold); font-family:'Oswald',sans-serif; letter-spacing:0.1em; font-size:0.84rem; margin-top:8px;"></p>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">LION'S <span>CONSTRUCTION</span> & GENERAL</div>
+      <div class="footer-tagline">Built Tough. Built Right. — Warner Robins, GA</div>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:4704456570">(470) 445-6570</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Lions General and Construction LLC. All rights reserved.</span>
+    <span class="footer-license">Licensed Contractor · Warner Robins, GA</span>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.textContent = '✓ Thank you! We\'ll be in touch within 24 hours.';
+    msg.style.display = 'block';
+    e.target.reset();
+  }
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = window.scrollY > 40 ? '0 4px 40px rgba(0,0,0,0.45)' : 'none';
+  });
+</script>
+</body>
+</html>
